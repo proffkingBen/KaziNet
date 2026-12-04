@@ -1,4 +1,5 @@
 /.env
 /node_modules/
 /.pnpm-store/
+/data/
 pnpm-debug.log*

@@ -4,9 +4,11 @@
   "private": true,
   "description": "Express API for KaziNet",
   "main": "src/server.js",
+  "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "auth:migrate": "npx auth@latest migrate --config ./src/lib/auth.js --yes"
   },
   "engines": {
     "node": ">=20"
@@ -14,6 +16,9 @@
   "packageManager": "pnpm@11.25.0",
   "dependencies": {
     "@better-auth/infra": "^0.4.34",
+    "better-auth": "^1.7.29",
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.6",
     "dotenv": "^16.3.1",
     "express": "^4.18.2"
   }
