@@ -1,0 +1,20 @@
+{
+  "name": "kazinet-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API for KaziNet",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "dependencies": {
+    "@better-auth/infra": "^0.4.34",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  }
+}
