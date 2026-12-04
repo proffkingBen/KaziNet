@@ -35,7 +35,7 @@ Installation
 1. Clone the repository:
    
    git clone <repository-url>
-cd job-finder
+cd KaziNet 
 
 2. Install the project dependencies:
    
