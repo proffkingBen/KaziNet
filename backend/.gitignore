@@ -3,3 +3,5 @@
 /.pnpm-store/
 /data/
 pnpm-debug.log*
+/.agents/skills/
+/skills-lock.json
