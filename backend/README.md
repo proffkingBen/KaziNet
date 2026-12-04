@@ -4,7 +4,7 @@ Express API for the KaziNet job platform, with Better Auth email/password authen
 
 ## Run locally
 
-1. Set `DATABASE_URL` in `.env` for the server and `DIRECT_URL` for migrations when your provider offers a direct endpoint. Set `BETTER_AUTH_SECRET` to a random value of at least 32 bytes.
+1. Copy `.env.example` to `.env`, replace `YOUR-PASSWORD` in both Supabase URLs (URL-encode special characters), and set `BETTER_AUTH_SECRET` to a random value of at least 32 bytes. `DATABASE_URL` uses the transaction-mode pooler for the server; `DIRECT_URL` uses the session-mode pooler for migrations.
 2. Install dependencies with `npx pnpm install`.
 3. Generate the shared Prisma client from `database/prisma/schema.prisma` with `npx pnpm db:generate`.
 4. Apply the checked-in database migrations with `npx pnpm db:migrate`.
