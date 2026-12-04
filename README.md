@@ -33,12 +33,12 @@ Make sure you have installed:
 Installation
 
 1. Clone the repository:
-   
+
    git clone <repository-url>
-cd KaziNet 
+   cd KaziNet
 
 2. Install the project dependencies:
-   
+
    npm install
 
 3. Configure your environment variables in a ".env" file.
@@ -46,7 +46,7 @@ cd KaziNet
 4. Set up Prisma and connect your database according to the project's configuration.
 
 5. Start the development server:
-   
+
    npm run dev
 
 Project Status
@@ -60,6 +60,46 @@ Future Improvements
 - Saved jobs
 - Email notifications
 - Advanced job search filters
+
+## Data model
+
+**users**
+
+| Column          | Notes                                         |
+| --------------- | --------------------------------------------- |
+| `id`            | primary key                                   |
+| `name`          | full name (seeker) or company name (employer) |
+| `email`         | unique, stored in lowercase                   |
+| `password_hash` | store a bcrypt hash, never the plain password |
+| `role`          | `seeker` or `employer`                        |
+
+**jobs**
+
+| Column        | Notes                                                     |
+| ------------- | --------------------------------------------------------- |
+| `id`          | primary key                                               |
+| `owner_id`    | the employer's `users.id`                                 |
+| `title`       |                                                           |
+| `location`    | one of: Nairobi, Mombasa, Kisumu, Nakuru, Eldoret, Remote |
+| `type`        | one of: Full time, Part time, Contract, Internship        |
+| `level`       | one of: Entry level, Mid level, Senior level              |
+| `salary`      | whole number, KES per month                               |
+| `description` | sent to the frontend as `desc`                            |
+| `created_at`  | sent to the frontend as `date`, e.g. `4 Dec 2026`         |
+
+**applications**
+
+| Column       | Notes                           |
+| ------------ | ------------------------------- |
+| `id`         | primary key                     |
+| `job_id`     | the job applied to              |
+| `user_id`    | the seeker who applied          |
+| `note`       | optional, up to 1000 characters |
+| `created_at` |                                 |
+
+`(job_id, user_id)` must be unique, so a seeker can apply to a job only once.
+
+The `company` field of a job is the owner's `name` from `users`, found by joining `jobs.owner_id` to `users.id`. The `applicants` list on the employer dashboard is `applications` joined to `users`.
 
 License
 
