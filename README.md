@@ -34,7 +34,7 @@ Installation
 
 1. Clone the repository:
 
-   git clone <repository-url>
+   git clone https://github.com/proffkingBen/KaziNet.git
    cd KaziNet
 
 2. Install the project dependencies:
