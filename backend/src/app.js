@@ -1,7 +1,7 @@
 import cors from "cors";
 import express from "express";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
-import { auth } from "./lib/auth.js";
+import { auth } from "./lib/auth.ts";
 
 const app = express();
 const clientOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
