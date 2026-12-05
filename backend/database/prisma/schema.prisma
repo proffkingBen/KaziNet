@@ -1,8 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -77,16 +75,24 @@ model User {
 }
 
 model JobSeekerProfile {
-  id        String  @id @default(cuid())
-  userId    String  @unique
-  fullName  String
-  phone     String?
-  bio       String?
-  resumeUrl String?
-  location  String?
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  fullName       String
+  phone          String?
+  headline       String?
+  bio            String?
+  about          String?
+  resumeUrl      String?
+  location       String?
+  experience     Int?
+  education      String?
+  expectedSalary Int?
+  link           String?
+  cv             String?
+  skills         String[] @default([])
 
   user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  skills       SeekerSkill[]
+  skillLinks   SeekerSkill[]
   applications Application[]
 }
 
@@ -124,8 +130,8 @@ model Skill {
   id   String @id @default(cuid())
   name String @unique
 
-  jobs    JobSkill[]
-  seekers SeekerSkill[]
+  jobs        JobSkill[]
+  seekerLinks SeekerSkill[]
 }
 
 model Job {
