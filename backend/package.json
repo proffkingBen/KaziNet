@@ -6,9 +6,11 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "auth:migrate": "npx auth@latest migrate --config ./src/lib/auth.js --yes"
+    "start": "tsx src/server.js",
+    "dev": "tsx watch src/server.js",
+    "auth:schema": "npx --yes auth@latest generate --config ./src/lib/auth.ts --adapter prisma --dialect postgresql --yes",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev --name add-better-auth"
   },
   "engines": {
     "node": ">=20"
@@ -16,10 +18,18 @@
   "packageManager": "pnpm@11.25.0",
   "dependencies": {
     "@better-auth/infra": "^0.4.34",
+    "@better-auth/prisma-adapter": "^1.7.29",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "better-auth": "^1.7.29",
-    "better-sqlite3": "^13.2.0",
     "cors": "^2.8.6",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2"
+    "express": "^4.18.2",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.1",
+    "typescript": "^7.0.2"
   }
 }
