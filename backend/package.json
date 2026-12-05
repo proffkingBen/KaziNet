@@ -8,9 +8,8 @@
   "scripts": {
     "start": "tsx src/server.js",
     "dev": "tsx watch src/server.js",
-    "auth:schema": "npx --yes auth@latest generate --config ./src/lib/auth.ts --adapter prisma --dialect postgresql --yes",
     "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev --name add-better-auth"
+    "db:migrate": "prisma migrate deploy"
   },
   "engines": {
     "node": ">=20"
@@ -21,6 +20,7 @@
     "@better-auth/prisma-adapter": "^1.7.29",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "bcryptjs": "^3.0.3",
     "better-auth": "^1.7.29",
     "cors": "^2.8.6",
     "dotenv": "^16.3.1",

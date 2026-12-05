@@ -4,59 +4,65 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
   output   = "../generated/prisma"
 }
 
 datasource db {
-  provider  = "postgresql"
-  
+  provider = "postgresql"
 }
 
 enum Role {
-   JOB_SEEKER 
-   EMPLOYER
-    ADMIN 
-   }
+  JOB_SEEKER
+  EMPLOYER
+  ADMIN
+}
+
 enum JobType {
-   FULL_TIME 
-   PART_TIME 
-   CONTRACT
-   INTERNSHIP 
-   }
-   
-enum WorkMode { 
-  ON_SITE 
-  HYBRID 
-  REMOTE 
-  }
-enum JobStatus { 
-  DRAFT 
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum WorkMode {
+  ON_SITE
+  HYBRID
+  REMOTE
+}
+
+enum JobStatus {
+  DRAFT
   PUBLISHED
-   CLOSED 
-   }
+  CLOSED
+}
+
 enum CompanyRole {
-   OWNER 
-   RECRUITER 
-   }
-enum ApplicationStatus { 
-  SUBMITTED 
-  REVIEWED 
+  OWNER
+  RECRUITER
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  REVIEWED
   INTERVIEW
-   REJECTED
-    HIRED 
-    }
-enum TokenType { 
-  EMAIL_VERIFY 
-  PASSWORD_RESET 
-  }
+  REJECTED
+  HIRED
+}
+
+enum TokenType {
+  EMAIL_VERIFY
+  PASSWORD_RESET
+}
 
 model User {
   id            String   @id @default(cuid())
+  name          String   @default("")
   email         String   @unique
-  passwordHash  String
+  passwordHash  String?
   role          Role     @default(JOB_SEEKER)
   emailVerified Boolean  @default(false)
+  image         String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -66,6 +72,8 @@ model User {
   tokens        VerificationToken[]
   savedJobs     SavedJob[]
   notifications Notification[]
+  sessions      Session[]
+  accounts      Account[]
 }
 
 model JobSeekerProfile {
@@ -153,8 +161,8 @@ model Job {
 model JobSkill {
   jobId   String
   skillId String
-  job     Job   @relation(fields: [jobId], references: [id], onDelete: Cascade)
-  skill   Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  job     Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
 
   @@id([jobId, skillId])
 }
@@ -169,12 +177,12 @@ model SeekerSkill {
 }
 
 model RefreshToken {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   userId    String
-  tokenHash String   @unique
+  tokenHash String    @unique
   expiresAt DateTime
   revokedAt DateTime?
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -230,4 +238,62 @@ model Notification {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, readAt])
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model RateLimit {
+  id          String @id
+  key         String
+  count       Int
+  lastRequest BigInt
+
+  @@unique([key])
+  @@map("rateLimit")
 }

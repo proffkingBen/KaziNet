@@ -1,16 +1,14 @@
 # KaziNet backend
 
-Express API for the KaziNet job platform, with Better Auth email/password authentication backed by Prisma 7 and PostgreSQL.
+Express API for the KaziNet job platform, with Better Auth email/password authentication backed by the existing Prisma 7/PostgreSQL project in `database/`.
 
 ## Run locally
 
-1. Copy `.env.example` to `.env`; set `DATABASE_URL` to your PostgreSQL connection string and `BETTER_AUTH_SECRET` to a random value of at least 32 bytes.
+1. Set `DATABASE_URL` in `.env` for the server and `DIRECT_URL` for migrations when your provider offers a direct endpoint. Set `BETTER_AUTH_SECRET` to a random value of at least 32 bytes.
 2. Install dependencies with `npx pnpm install`.
-3. Generate the initial Prisma client with `npx pnpm db:generate`.
-4. Add Better Auth models to the Prisma schema with `npx pnpm auth:schema`.
-5. Regenerate the client with `npx pnpm db:generate`.
-6. Create and apply the PostgreSQL migration with `npx pnpm db:migrate`.
-7. Start the development server with `npx pnpm dev`.
+3. Generate the shared Prisma client from `database/prisma/schema.prisma` with `npx pnpm db:generate`.
+4. Apply the checked-in database migrations with `npx pnpm db:migrate`.
+5. Start the development server with `npx pnpm dev`.
 
 Auth routes are mounted at `/api/auth/*` (including sign-up, sign-in, sign-out, and session endpoints).
 `GET /api/me` returns the signed-in session. The health endpoint is `GET /api/health`.

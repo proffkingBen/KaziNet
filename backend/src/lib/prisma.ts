@@ -1,12 +1,12 @@
 import "dotenv/config";
 
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../generated/prisma/client";
+import { PrismaClient } from "../../database/generated/prisma/client";
 
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl = process.env.DATABASE_URL || process.env.DIRECT_URL;
 
 if (!databaseUrl) {
-  throw new Error("DATABASE_URL is not set. Configure a PostgreSQL connection in backend/.env.");
+  throw new Error("Set DIRECT_URL or DATABASE_URL in backend/.env to connect to the existing database.");
 }
 
 const adapter = new PrismaPg({ connectionString: databaseUrl });

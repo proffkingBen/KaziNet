@@ -1,8 +1,10 @@
 import "dotenv/config";
 
 import { betterAuth } from "better-auth";
+import { hashPassword, verifyPassword } from "better-auth/crypto";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { dash, sentinel } from "@better-auth/infra";
+import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
 
 const apiKey = process.env.BETTER_AUTH_API_KEY;
@@ -41,6 +43,16 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 12,
     maxPasswordLength: 256,
+    password: {
+      hash: hashPassword,
+      verify: async ({ hash, password }) => {
+        if (/^\$2[ab]\$/.test(hash)) {
+          return bcrypt.compare(password, hash);
+        }
+
+        return verifyPassword({ hash, password });
+      },
+    },
   },
   rateLimit: {
     enabled: true,
