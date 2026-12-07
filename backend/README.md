@@ -17,3 +17,11 @@ Auth routes are mounted at `/api/auth/*` (including sign-up, sign-in, sign-out, 
 Sentinel security plugins are enabled. Email verification and password reset are not enabled until
 an email sender is configured.
 Use `npx pnpm start` to run the server without file watching.
+
+## Vercel
+
+The repository-root Vercel project runs the Express API and serves the Vite build from `kazinet-web/dist/`.
+Its build compiles the backend and generated Prisma client to `backend/dist/` for the Node.js runtime.
+Configure Production environment variables for `DATABASE_URL`, `BETTER_AUTH_SECRET`,
+`BETTER_AUTH_API_KEY`, `BETTER_AUTH_URL`, `CLIENT_URL`, and `VITE_API_URL` (`/api`).
+Apply checked-in database migrations with `npx pnpm db:migrate` before deploying schema changes.

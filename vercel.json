@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "installCommand": "npm ci && npx --yes pnpm --dir backend install --frozen-lockfile && npm --prefix kazinet-web ci",
+  "buildCommand": "npm run build",
+  "functions": {
+    "server.js": {
+      "includeFiles": "{kazinet-web/dist/**,backend/dist/**/*}"
+    }
+  }
+}

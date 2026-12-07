@@ -1,11 +1,13 @@
 {
   "name": "kazinet",
   "version": "1.0.0",
+  "type": "module",
   "description": "Job platform connecting job seekers and employers in Kenya",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "build": "npm --prefix backend run build && npm --prefix kazinet-web run build",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev"
   },

@@ -1,5 +1,6 @@
 import cors from "cors";
 import express from "express";
+import { metric } from "@vercel/functions";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.ts";
 
@@ -23,6 +24,23 @@ app.use(
     ],
   }),
 );
+
+app.use("/api", (req, res, next) => {
+  if (req.path === "/health") {
+    return next();
+  }
+
+  const startedAt = performance.now();
+  const route = req.path.startsWith("/auth/") ? "auth" : "api";
+
+  res.once("finish", () => {
+    const outcome = res.statusCode < 500 ? "success" : "error";
+    metric("api.requests", 1, { route, outcome });
+    metric("api.duration_ms", performance.now() - startedAt, { route, outcome });
+  });
+
+  next();
+});
 
 // Better Auth must run before body parsers so it can read the request body.
 app.all("/api/auth/*", toNodeHandler(auth));

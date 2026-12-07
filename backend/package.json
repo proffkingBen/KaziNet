@@ -8,6 +8,7 @@
   "scripts": {
     "start": "tsx src/server.js",
     "dev": "tsx watch src/server.js",
+    "build": "prisma generate && tsc -p tsconfig.json",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy"
   },
@@ -20,6 +21,7 @@
     "@better-auth/prisma-adapter": "^1.7.29",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@vercel/functions": "^3.12.1",
     "bcryptjs": "^3.0.3",
     "better-auth": "^1.7.29",
     "cors": "^2.8.6",
@@ -30,6 +32,6 @@
   },
   "devDependencies": {
     "prisma": "^7.10.1",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   }
 }

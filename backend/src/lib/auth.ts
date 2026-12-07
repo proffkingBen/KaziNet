@@ -5,7 +5,7 @@ import { hashPassword, verifyPassword } from "better-auth/crypto";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { dash, sentinel } from "@better-auth/infra";
 import bcrypt from "bcryptjs";
-import { prisma } from "./prisma";
+import { prisma } from "./prisma.ts";
 
 const apiKey = process.env.BETTER_AUTH_API_KEY;
 const clientOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
